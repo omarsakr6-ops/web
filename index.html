@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakr Pharmacy | صيدلية صقر</title>
+<meta name="description" content="صيدلية صقر: خدمات دوائية وتركيبات جلدية وعناية مخصصة بالبشرة. Sakr Pharmacy: dermatological compounding and skincare.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#126B50;--s:#EAF4EF;--b:#D9C6A3;--t:#17322A}
+*{box-sizing:border-box;margin:0}
+body{font-family:Alexandria,system-ui,sans-serif;font-weight:300;color:var(--t);background:#fff;line-height:1.8}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:9;background:#fffffff0;border-bottom:1px solid var(--s);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 5vw}
+header strong{color:var(--g);font-weight:800;margin-inline-end:auto}
+nav{display:flex;gap:14px;overflow-x:auto;max-width:100%;font-size:.85rem;white-space:nowrap}
+nav a.on{color:var(--g);border-bottom:2px solid var(--b)}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--g);background:var(--g);color:#fff;border-radius:40px;padding:8px 22px;cursor:pointer;transition:transform .2s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.alt{background:none;color:var(--g)}
+main,footer{padding:40px 5vw;max-width:1150px;margin:auto}
+main{animation:in .5s ease}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.35;color:var(--g)}
+h2{color:var(--g);margin:44px 0 16px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.art{height:340px;background:var(--s);border-radius:200px 200px 24px 24px;position:relative;overflow:hidden}
+.art i{position:absolute;border-radius:50%;animation:float 7s ease-in-out infinite alternate}
+.art i:nth-child(1){width:170px;height:170px;background:var(--g);left:18%;top:28%}
+.art i:nth-child(2){width:130px;height:130px;background:var(--b);right:16%;top:44%;animation-delay:-3s;mix-blend-mode:multiply}
+.art i:nth-child(3){width:64px;height:64px;border:2px solid var(--g);right:26%;top:14%;animation-delay:-5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--s);border-radius:20px;padding:22px;transition:box-shadow .3s}
+a.card:hover{box-shadow:0 12px 30px #126b5022}
+.card h3{color:var(--g);font-size:1.05rem}
+form{display:grid;gap:12px;max-width:600px}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid #b9d3c8;border-radius:12px;background:#fff;color:var(--t)}
+label.c{display:flex;gap:8px}label.c input{width:auto}
+#msg{white-space:pre-wrap;background:var(--s);border-radius:12px;padding:14px}
+#msg:empty{display:none}
+:focus-visible{outline:3px solid var(--b)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes float{to{transform:translate(24px,-30px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong id="brand"></strong><button class="alt" id="lang"></button><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>
+/* ===== EDIT YOUR REAL DATA HERE ===== */
+const CFG={whatsapp:"",   // digits with country code, e.g. 20XXXXXXXXXX
+phone:"",address:"",hours:"",map:""}; // map: Google Maps link
+const PRODUCTS=[];  // {ar:"",en:"",cat:"",price:"",rx:false,dAr:"",dEn:""}
+/* ==================================== */
+let L=0,cart=[];
+const T=(a,e)=>L?e:a, $=s=>document.querySelector(s), app=$('#app');
+const P=a=>T(...a);
+const NAV=[['home','الرئيسية','Home'],['about','من نحن','About'],['services','خدماتنا','Services'],['lab','معمل التركيبات','Compounding Lab'],['products','المنتجات','Products'],['order','اطلب الآن','Order'],['blog','المدونة','Blog'],['contact','تواصل معنا','Contact']];
+const SERV=[[['الخدمات الدوائية','Pharmaceutical services'],['صرف الأدوية ومتابعة طلباتك.','Dispensing and medication requests.']],[['التركيبات الجلدية','Dermatological compounding'],['تحضير مخصص بعد مراجعة الصيدلي للوصفة.','Personalized preparation after pharmacist review.']],[['مستحضرات العناية','Dermocosmetics'],['ترشيح مستحضرات تناسب بشرتك.','Products matched to your skin.']],[['الاستشارة الدوائية','Consultation'],['إرشاد حول الاستخدام والتداخلات.','Guidance on use and interactions.']]];
+const LAB={acne:[['حب الشباب','Acne care'],['رعاية البشرة المعرضة للحبوب وآثارها.','Care for blemish-prone skin and marks.']],pigment:[['التصبغات','Hyperpigmentation'],['دعم توحيد لون البشرة مع الحماية من الشمس.','Support for even tone, with sun protection.']],hair:[['العناية بالشعر','Hair care'],['مستحضرات حسب حالة الشعر وتشخيص الطبيب.','Preparations based on hair concern and diagnosis.']],aging:[['مقاومة علامات السن','Anti-aging'],['عناية بالخطوط الدقيقة وملمس البشرة.','Care for fine lines and texture.']],sensitive:[['البشرة الحساسة','Sensitive skin'],['تركيبات لطيفة مع مراعاة مسببات الحساسية.','Gentle formulas that consider your allergies.']],moist:[['الترطيب','Moisturizing'],['دعم حاجز البشرة والجفاف.','Support for dryness and the skin barrier.']],scalp:[['فروة الرأس','Scalp care'],['رعاية القشور والحكة وفق تقييم مختص.','Flaking and itch care after assessment.']]};
+const BLOG=[[['كيف تستخدم واقي الشمس؟','How to use sunscreen'],['ضعه بكمية كافية قبل الخروج وكرره كل ساعتين في الشمس.','Apply generously before going out and reapply every two hours in the sun.']],[['ما هي التركيبة الدوائية؟','What is compounding?'],['تحضير دواء يناسب احتياج مريض محدد بناءً على وصفة طبية.','Preparing a medicine for a specific patient from a prescription.']],[['سلامة الدواء','Medication awareness'],['أخبر الصيدلي بكل أدويتك وحساسيتك، ولا توقف علاجًا دون استشارة.','Tell your pharmacist all medicines and allergies; don’t stop treatment without advice.']]];
+const card=(h,p,href)=>`<${href?`a href="${href}"`:'div'} class="card"><h3>${h}</h3><p>${p}</p></${href?'a':'div'}>`;
+const h2=(a,e)=>`<h2>${T(a,e)}</h2>`, grid=x=>`<div class="grid">${x}</div>`;
+const services=()=>grid(SERV.map(s=>card(P(s[0]),P(s[1]))).join(''));
+const lab=()=>grid(Object.entries(LAB).map(([k,v])=>card(P(v[0]),P(v[1]),'#lab-'+k)).join(''));
+const order=(pre='')=>`<form id="f">
+<select name="type">${[['طلب دواء','Medication request'],['تركيبة جلدية','Custom compound'],['استفسار','Question']].map((o,i)=>`<option ${pre&&i==1?'selected':''}>${P(o)}</option>`).join('')}</select>
+<input name="name" required placeholder="${T('الاسم','Name')}">
+<input name="tel" type="tel" required pattern="[0-9+ ]{8,}" placeholder="${T('رقم الهاتف','Phone')}">
+<input name="addr" placeholder="${T('عنوان التوصيل','Delivery address')}">
+<textarea name="details" rows="4" required placeholder="${T('تفاصيل الطلب','Request details')}">${[pre,...cart].filter(Boolean).join('\n')}</textarea>
+<label class="c"><input type="checkbox" name="rx">${T('لدي وصفة وسأرفقها في محادثة واتساب','I have a prescription and will attach it in WhatsApp')}</label>
+<label class="c"><input type="checkbox" required>${T('أوافق على إرسال بياناتي للصيدلية، وأعلم أن الطلب يخضع لمراجعة الصيدلي','I agree to send my details; orders need pharmacist review')}</label>
+<button>${T('إرسال عبر واتساب','Send via WhatsApp')}</button><div id="msg" role="status"></div></form>`;
+const info=()=>grid([[T('الهاتف','Phone'),CFG.phone],['WhatsApp',CFG.whatsapp],[T('العنوان','Address'),CFG.address],[T('مواعيد العمل','Hours'),CFG.hours]].map(([h,v])=>card(h,v||T('[يُضاف لاحقًا]','[To be added]'))).join(''))+(CFG.map?`<div class="row"><a class="btn" target="_blank" rel="noopener" href="${CFG.map}">Google Maps</a></div>`:'');
+const PAGES={
+home:()=>`<section class="hero"><div><h1>${T('صحتك. بشرتك. خبرتنا.','Your Health. Your Skin. Our Expertise.')}</h1><p>${T('صيدلية صقر تجمع بين الخدمة الدوائية والتركيبات الجلدية والعناية المخصصة.','Sakr Pharmacy brings together medication services, dermatological compounding and skincare.')}</p><div class="row"><a class="btn" href="#order">${T('اطلب تركيبتك','Request a compound')}</a><a class="btn alt" href="#lab">${T('اكتشف المعمل','Explore the lab')}</a></div></div><div class="art" aria-hidden="true"><i></i><i></i><i></i></div></section>${h2('خدماتنا','Our services')}${services()}${h2('تركيبات جلدية مختارة','Featured compounds')}${lab()}${h2('لماذا صقر؟','Why Sakr?')}${grid([['مراجعة صيدلي','Pharmacist review'],['تحضير حسب الوصفة','Made to prescription'],['خصوصية بياناتك','Your privacy']].map(x=>card(P(x),'')).join(''))}${h2('آراء العملاء','Testimonials')}${card(T('[مساحة لآراء حقيقية]','[Space for real reviews]'),'')}${h2('تواصل معنا','Contact')}${info()}`,
+about:()=>`<h1>${T('من نحن','About us')}</h1>${grid(card(T('قصتنا','Our story'),T('[أضف قصة الصيدلية]','[Add the pharmacy story]'))+card(T('رسالتنا','Mission'),T('رعاية دوائية وجلدية واضحة وآمنة.','Clear, safe pharmaceutical and skin care.'))+card(T('رؤيتنا','Vision'),T('أن نكون وجهة موثوقة للتركيبات الجلدية.','To be a trusted destination for dermatological compounding.'))+card(T('قيمنا','Values'),T('الدقة والأمانة والخصوصية والالتزام بالجودة.','Accuracy, honesty, privacy and quality.')))}`,
+services:()=>`<h1>${T('خدماتنا','Our services')}</h1>${services()}`,
+lab:()=>`<h1>${T('معمل التركيبات','Compounding Lab')}</h1>${lab()}`,
+products:()=>`<h1>${T('المنتجات','Products')}</h1><form onsubmit="return false"><input id="q" placeholder="${T('ابحث عن منتج','Search products')}"><select id="cat"><option value="">${T('كل الأقسام','All categories')}</option>${[...new Set(PRODUCTS.map(p=>p.cat))].map(c=>`<option>${c}</option>`).join('')}</select></form><br><div id="list" class="grid"></div>`,
+order:()=>`<h1>${T('الطلبات أونلاين','Online orders')}</h1>${order()}`,
+blog:()=>`<h1>${T('مدونة الصحة والبشرة','Health & skin blog')}</h1>${grid(BLOG.map(b=>card(P(b[0]),P(b[1]))).join(''))}`,
+contact:()=>`<h1>${T('تواصل معنا','Contact us')}</h1>${info()}<br>${order()}`};
+function list(){const q=$('#q').value.toLowerCase(),c=$('#cat').value;
+const r=PRODUCTS.filter(p=>(!c||p.cat==c)&&(p.ar+p.en).toLowerCase().includes(q));
+$('#list').innerHTML=r.map(p=>`<div class="card"><h3>${T(p.ar,p.en)}</h3><p>${p.price}</p><details><summary>${T('التفاصيل','Details')}</summary>${T(p.dAr,p.dEn)}</details>${p.rx?T('يتطلب وصفة طبية','Prescription required'):`<button data-add="${PRODUCTS.indexOf(p)}">${T('أضف للطلب','Add to order')}</button>`}</div>`).join('')||card(T('لا توجد منتجات بعد','No products yet'),T('يمكنك طلب ما تحتاجه من صفحة الطلبات.','Request what you need on the Order page.'))}
+function render(){const h=location.hash.slice(1)||'home',k=h.startsWith('lab-')&&LAB[h.slice(4)];
+document.documentElement.lang=T('ar','en');document.documentElement.dir=T('rtl','ltr');
+$('#brand').textContent=T('صيدلية صقر','SAKR PHARMACY');$('#lang').textContent=T('English','العربية');
+$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${h.split('-')[0]==n[0]?'on':''}">${T(n[1],n[2])}</a>`).join('');
+app.innerHTML=k?`<h1>${P(k[0])}</h1><p>${P(k[1])}</p><p>${T('لا تبدأ أي علاج قبل تقييم مختص. أخبرنا بأي حساسية أو حمل أو رضاعة.','Get a professional assessment first. Tell us about allergies, pregnancy or breastfeeding.')}</p>${h2('اطلب تركيبة','Request a compound')}${order(P(k[0]))}`:(PAGES[h]||PAGES.home)();
+$('#foot').textContent='© '+new Date().getFullYear()+' Sakr Pharmacy';
+if($('#q'))list();
+app.style.animation='none';app.offsetWidth;app.style.animation='';scrollTo(0,0)}
+$('#lang').onclick=()=>{L=1-L;render()};
+onhashchange=render;
+app.oninput=e=>{if(e.target.id=='q'||e.target.id=='cat')list()};
+app.onclick=e=>{const i=e.target.dataset.add;if(i!=null){cart.push(T(PRODUCTS[i].ar,PRODUCTS[i].en));e.target.textContent=T('أُضيف ✓','Added ✓')}};
+app.onsubmit=e=>{e.preventDefault();if(e.target.id!='f')return;
+const d=new FormData(e.target),text=['Sakr Pharmacy',d.get('type'),d.get('name'),d.get('tel'),d.get('addr'),d.get('details'),d.get('rx')?T('سأرفق الوصفة','Prescription to follow'):''].filter(Boolean).join('\n');
+const m=$('#msg');
+if(!CFG.whatsapp){m.textContent=T('لم يُضف رقم واتساب بعد، لذلك لم يُرسل الطلب. نصه:\n\n','No WhatsApp number is set yet, so nothing was sent. Your request:\n\n')+text;return}
+open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+m.textContent=T('اضغط "إرسال" داخل واتساب لإتمام الطلب، وأرفق الوصفة إن وجدت. يتأكد الطلب بعد رد الصيدلي.','Press send in WhatsApp and attach any prescription. The order is confirmed once the pharmacist replies.')};
+render();
+</script>
+</body>
+</html>
